@@ -1,40 +1,57 @@
 import javax.swing.*;
+import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
 
 public class GestionUsuarios extends JFrame {
 
+    // COLORES
+    private final Color AZUL_MENU = new Color(58, 73, 129);
+    private final Color MORADO = new Color(196, 167, 206);
+    private final Color BEIGE = new Color(219, 213, 205);
+    private final Color GRIS_FILAS = new Color(245, 245, 245);
+
     public GestionUsuarios() {
 
-        // COLORES
-        Color BEIGE = Color.decode("#D4CDC5");
-        Color AZUL_CLARO = Color.decode("#5B88A5");
-        Color AZUL_OSCURO = Color.decode("#243A69");
-        Color MORADO = Color.decode("#9B73A6");
-
         setTitle("Gestión de Usuarios");
-        setSize(1920, 1080);
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setSize(1366, 768);
         setLocationRelativeTo(null);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLayout(null);
 
-        // ==========================
-        // MENU IZQUIERDO
-        // ==========================
+        crearMenuLateral();
+        crearContenidoPrincipal();
+
+        setVisible(true);
+    }
+
+    private void crearMenuLateral() {
+
         JPanel menu = new JPanel();
         menu.setLayout(null);
-        menu.setBounds(0, 0, 350, 1080);
-        menu.setBackground(AZUL_OSCURO);
+        menu.setBounds(0, 0, 260, 768);
+        menu.setBackground(AZUL_MENU);
 
-        JLabel logo = new JLabel();
+        // logo
+        ImageIcon iconoOriginal = new ImageIcon(
+                getClass().getResource("/imagen/logo2 (2)-Photoroom.png")
+        );
 
-        // INSERTA TU LOGO AQUÍ
-        // logo.setIcon(new ImageIcon(""));
+        Image imagenEscalada = iconoOriginal.getImage().getScaledInstance(
+                220,
+                120,
+                Image.SCALE_SMOOTH
+        );
 
-        logo.setBounds(25, 20, 300, 130);
+        ImageIcon logoEscalado = new ImageIcon(imagenEscalada);
+
+        JLabel logo = new JLabel(logoEscalado);
+
+        logo.setBounds(20, 10, 220, 120);
+
         menu.add(logo);
 
-        String[] botones = {
+        String[] opciones = {
                 "Inicio",
                 "Mi perfil",
                 "Buscar Vacantes",
@@ -46,75 +63,112 @@ public class GestionUsuarios extends JFrame {
 
         int y = 180;
 
-        for (String texto : botones) {
+        for (String opcion : opciones) {
 
-            JButton btn = new JButton(texto);
-            btn.setBounds(20, y, 280, 40);
+            JButton btn = new JButton(opcion);
 
-            btn.setBackground(AZUL_OSCURO);
+            btn.setBounds(15, y, 220, 40);
+            btn.setBackground(AZUL_MENU);
             btn.setForeground(Color.WHITE);
-
             btn.setBorderPainted(false);
             btn.setFocusPainted(false);
-            btn.setFont(new Font("Segoe UI", Font.PLAIN, 20));
+            btn.setHorizontalAlignment(SwingConstants.LEFT);
+            btn.setFont(new Font("Segoe UI", Font.PLAIN, 16));
 
             menu.add(btn);
 
-            y += 50;
+            y += 40;
         }
 
-        JButton configuracion = new JButton("Configuración");
-        configuracion.setBounds(20, y + 10, 280, 40);
+        JButton configuracion = new JButton("⚙ Configuración");
+
+        configuracion.setBounds(15, y + 10, 230, 35);
         configuracion.setBackground(MORADO);
         configuracion.setForeground(Color.WHITE);
-        configuracion.setBorderPainted(false);
         configuracion.setFocusPainted(false);
-        configuracion.setFont(new Font("Segoe UI", Font.BOLD, 18));
+        configuracion.setBorder(BorderFactory.createLineBorder(Color.WHITE));
 
         menu.add(configuracion);
 
-        JLabel gestion = new JLabel("Gestión de Usuarios");
-        gestion.setForeground(Color.WHITE);
-        gestion.setFont(new Font("Segoe UI", Font.BOLD, 16));
-        gestion.setBounds(60, y + 60, 250, 30);
+        JLabel submenu = new JLabel("Gestión de Usuarios");
 
-        menu.add(gestion);
+        submenu.setBounds(50, y + 55, 180, 25);
+        submenu.setForeground(Color.WHITE);
+        submenu.setFont(new Font("Segoe UI", Font.BOLD, 14));
 
-        JButton cerrar = new JButton("Cerrar sesión");
-        cerrar.setBounds(50, 800, 220, 40);
-        cerrar.setBackground(AZUL_OSCURO);
-        cerrar.setForeground(Color.WHITE);
-        cerrar.setBorderPainted(false);
+        menu.add(submenu);
 
-        menu.add(cerrar);
+        JButton cerrarSesion = new JButton("Cerrar sesión");
+
+        cerrarSesion.setBounds(25, 600, 180, 35);
+        cerrarSesion.setBackground(AZUL_MENU);
+        cerrarSesion.setForeground(Color.WHITE);
+        cerrarSesion.setBorderPainted(false);
+        cerrarSesion.setFocusPainted(false);
+        cerrarSesion.setFont(new Font("Segoe UI", Font.BOLD, 16));
+
+        menu.add(cerrarSesion);
+
+        JLabel empresa = new JLabel("TechCorp S.A.");
+
+        empresa.setBounds(20, 690, 180, 30);
+        empresa.setForeground(Color.WHITE);
+        empresa.setFont(new Font("Segoe UI", Font.BOLD, 18));
+
+        menu.add(empresa);
 
         add(menu);
+    }
 
-        // ==========================
-        // CONTENIDO PRINCIPAL
-        // ==========================
+    private void crearContenidoPrincipal() {
 
         JPanel principal = new JPanel();
         principal.setLayout(null);
-        principal.setBounds(350, 0, 1570, 1080);
+        principal.setBounds(260, 0, 1106, 768);
         principal.setBackground(Color.WHITE);
 
-        // Barra superior
+        // ==========================
+        // BARRA SUPERIOR
+        // ==========================
+
         JPanel superior = new JPanel();
         superior.setLayout(null);
-        superior.setBounds(0, 0, 1570, 70);
+        superior.setBounds(0, 0, 1106, 70);
         superior.setBackground(BEIGE);
 
         JLabel titulo = new JLabel("Gestión de Usuarios");
+
         titulo.setFont(new Font("Segoe UI", Font.BOLD, 24));
-        titulo.setBounds(30, 20, 300, 30);
+        titulo.setBounds(15, 8, 300, 25);
 
         superior.add(titulo);
 
-        JButton usuario = new JButton("Usuario");
-        usuario.setBounds(1300, 15, 180, 35);
+        JLabel fecha = new JLabel("Domingo, 7 de junio de 2026");
 
-        superior.add(usuario);
+        fecha.setBounds(15, 35, 250, 20);
+        fecha.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+
+        superior.add(fecha);
+
+        JButton usuarios = new JButton("Usuarios");
+
+        usuarios.setBounds(770, 15, 170, 30);
+        usuarios.setBackground(Color.WHITE);
+        usuarios.setFocusPainted(false);
+
+        superior.add(usuarios);
+
+        JLabel campana = new JLabel("🔔");
+        campana.setFont(new Font("Segoe UI Emoji", Font.PLAIN, 18));
+        campana.setBounds(960, 18, 30, 30);
+
+        superior.add(campana);
+
+        JLabel perfil = new JLabel("👤");
+        perfil.setFont(new Font("Segoe UI Emoji", Font.PLAIN, 18));
+        perfil.setBounds(995, 18, 30, 30);
+
+        superior.add(perfil);
 
         principal.add(superior);
 
@@ -122,41 +176,45 @@ public class GestionUsuarios extends JFrame {
         // FILTROS
         // ==========================
 
-        JLabel lblRol = new JLabel("Filtrar por Rol");
-        lblRol.setFont(new Font("Segoe UI", Font.BOLD, 16));
-        lblRol.setBounds(50, 120, 120, 30);
+        JLabel lblRol = new JLabel("Filtrar por Rol   ");
+
+        lblRol.setBounds(20, 100, 120, 30);
+        lblRol.setFont(new Font("Segoe UI", Font.BOLD, 14));
 
         principal.add(lblRol);
 
-        JComboBox<String> rol = new JComboBox<>();
-        rol.addItem("Todos");
-        rol.addItem("Administrador");
-        rol.addItem("Empresa");
-        rol.addItem("Usuario");
+        JComboBox<String> comboRol = new JComboBox<>();
 
-        rol.setBounds(180, 120, 180, 35);
+        comboRol.addItem("Rol");
+        comboRol.addItem("Administrador");
+        comboRol.addItem("Empresa");
+        comboRol.addItem("Empleado");
 
-        principal.add(rol);
+        comboRol.setBounds(120, 100, 70, 30);
 
-        JLabel lblEstado = new JLabel("Filtrar por Estado");
+        principal.add(comboRol);
+
+        JLabel lblEstado = new JLabel("Filtrar por");
+
+        lblEstado.setBounds(220, 100, 90, 30);
         lblEstado.setFont(new Font("Segoe UI", Font.BOLD, 16));
-        lblEstado.setBounds(450, 120, 140, 30);
 
         principal.add(lblEstado);
 
-        JComboBox<String> estado = new JComboBox<>();
-        estado.addItem("Todos");
-        estado.addItem("Activo");
-        estado.addItem("Inactivo");
+        JComboBox<String> comboEstado = new JComboBox<>();
 
-        estado.setBounds(600, 120, 180, 35);
+        comboEstado.addItem("Estado");
+        comboEstado.addItem("Activo");
+        comboEstado.addItem("Inactivo");
 
-        principal.add(estado);
+        comboEstado.setBounds(310, 100, 90, 30);
+
+        principal.add(comboEstado);
 
         JButton nuevoUsuario = new JButton("Nuevo Usuario");
-        nuevoUsuario.setBounds(1250, 115, 200, 40);
-        nuevoUsuario.setBackground(AZUL_CLARO);
-        nuevoUsuario.setForeground(Color.WHITE);
+
+        nuevoUsuario.setBounds(850, 100, 120, 30);
+        nuevoUsuario.setBackground(Color.WHITE);
 
         principal.add(nuevoUsuario);
 
@@ -166,29 +224,35 @@ public class GestionUsuarios extends JFrame {
 
         JPanel panelTabla = new JPanel();
         panelTabla.setLayout(null);
-        panelTabla.setBounds(50, 190, 1400, 700);
+        panelTabla.setBounds(15, 150, 950, 500);
 
-        // Encabezado morado
+        // ENCABEZADO MORADO
+
         JPanel encabezado = new JPanel();
         encabezado.setLayout(null);
-        encabezado.setBounds(0, 0, 1400, 50);
+        encabezado.setBounds(0, 0, 950, 35);
         encabezado.setBackground(MORADO);
 
         JLabel lista = new JLabel("Lista de Usuarios");
+
         lista.setForeground(Color.WHITE);
-        lista.setFont(new Font("Segoe UI", Font.BOLD, 18));
-        lista.setBounds(20, 10, 200, 25);
+        lista.setFont(new Font("Segoe UI", Font.BOLD, 16));
+        lista.setBounds(15, 5, 200, 25);
 
         encabezado.add(lista);
 
         JTextField buscar = new JTextField();
-        buscar.setBounds(1120, 10, 250, 30);
+
+        buscar.setBounds(740, 5, 200, 25);
 
         encabezado.add(buscar);
 
         panelTabla.add(encabezado);
 
+        // ==========================
         // TABLA
+        // ==========================
+
         String[] columnas = {
                 "Nombre",
                 "Correo",
@@ -200,40 +264,109 @@ public class GestionUsuarios extends JFrame {
         DefaultTableModel modelo =
                 new DefaultTableModel(columnas, 0);
 
-        for (int i = 1; i <= 20; i++) {
+        modelo.addRow(new Object[]{
+                "Steven Josué",
+                "nombre@gmail.com",
+                "Empleado",
+                "12/09/2025",
+                "Activo"
+        });
+
+        modelo.addRow(new Object[]{
+                "Edder Josué",
+                "nombre@gmail.com",
+                "Empleado",
+                "07/03/2020",
+                "Inactivo"
+        });
+
+        modelo.addRow(new Object[]{
+                "Brenda Judith",
+                "nombre@gmail.com",
+                "Empleado",
+                "04/04/2025",
+                "Activo"
+        });
+
+        modelo.addRow(new Object[]{
+                "Ana Patricia",
+                "nombre@gmail.com",
+                "Empleado",
+                "04/06/2025",
+                "Activo"
+        });
+
+        for (int i = 5; i <= 20; i++) {
 
             modelo.addRow(new Object[]{
                     "Usuario " + i,
-                    "usuario" + i + "@gmail.com",
+                    "nombre@gmail.com",
                     "Empleado",
-                    "12/06/2026",
-                    "Activo"
+                    "10/06/2025",
+                    i % 2 == 0 ? "Activo" : "Inactivo"
             });
         }
 
         JTable tabla = new JTable(modelo);
 
-        tabla.setRowHeight(35);
-        tabla.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+        tabla.setRowHeight(28);
 
-        JScrollPane scroll =
-                new JScrollPane(tabla);
+        tabla.setFont(new Font("Segoe UI", Font.PLAIN, 13));
 
-        scroll.setBounds(0, 50, 1400, 650);
+        tabla.getTableHeader().setFont(
+                new Font("Segoe UI", Font.BOLD, 13));
+
+        tabla.getTableHeader().setBackground(
+                new Color(220, 220, 220));
+
+        tabla.setDefaultRenderer(Object.class,
+                new DefaultTableCellRenderer() {
+
+                    @Override
+                    public Component getTableCellRendererComponent(
+                            JTable table,
+                            Object value,
+                            boolean isSelected,
+                            boolean hasFocus,
+                            int row,
+                            int column) {
+
+                        Component c =
+                                super.getTableCellRendererComponent(
+                                        table,
+                                        value,
+                                        isSelected,
+                                        hasFocus,
+                                        row,
+                                        column);
+
+                        if (!isSelected) {
+
+                            if (row % 2 == 0) {
+                                c.setBackground(Color.WHITE);
+                            } else {
+                                c.setBackground(GRIS_FILAS);
+                            }
+                        }
+
+                        return c;
+                    }
+                });
+
+        JScrollPane scroll = new JScrollPane(tabla);
+
+        scroll.setBounds(0, 35, 950, 465);
 
         panelTabla.add(scroll);
 
         principal.add(panelTabla);
 
         add(principal);
-
-        setVisible(true);
     }
 
     public static void main(String[] args) {
 
-        SwingUtilities.invokeLater(() -> {
-            new GestionUsuarios();
-        });
+        SwingUtilities.invokeLater(() ->
+                new GestionUsuarios());
     }
 }

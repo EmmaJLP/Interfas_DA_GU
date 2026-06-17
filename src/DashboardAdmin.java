@@ -1,33 +1,56 @@
 import javax.swing.*;
-import javax.swing.border.EmptyBorder;
+import javax.swing.border.LineBorder;
 import java.awt.*;
 
-public class DashboardAdmin extends javax.swing.JFrame {
-    // Paleta de colores
-    private final Color COLOR_FONDO = Color.decode("#D4CDC5");
-    private final Color COLOR_SECUNDARIO = Color.decode("#5B88A5");
-    private final Color COLOR_MENU = Color.decode("#243A69");
-    private final Color COLOR_ACENTO = Color.decode("#9B73A6");
- 
+public class DashboardAdmin extends JFrame {
+
+    // colores principales
+
+    private final Color MENU = new Color(57, 72, 128);
+    private final Color HEADER = new Color(219, 214, 207);
+    private final Color CARD1 = new Color(181, 208, 230);
+    private final Color CARD2 = new Color(193, 199, 225);
+    private final Color CARD3 = new Color(221, 216, 210);
+    private final Color CONFIG = new Color(181, 130, 181);
+
     public DashboardAdmin() {
-        setTitle("Work Bridge - Dashboard Administrativo");
-        setSize(1920, 1080);
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+
+        // configuracion de la ventana
+
+        setTitle("WorkBridge");
+        setSize(1366, 768);
         setLocationRelativeTo(null);
-        setLayout(new BorderLayout());
+        setDefaultCloseOperation(EXIT_ON_CLOSE);
+        setLayout(null);
 
-        //-----------------------------
-        // PANEL LATERAL
-        //-----------------------------
-        JPanel menuLateral = new JPanel();
-        menuLateral.setPreferredSize(new Dimension(300, 1080));
-        menuLateral.setBackground(COLOR_MENU);
-        menuLateral.setLayout(null);
+        // menu lateral
 
-        // Logo
-        JLabel lblLogo = new JLabel();
-        lblLogo.setBounds(20, 20, 250, 120);
-        menuLateral.add(lblLogo);
+        JPanel menu = new JPanel();
+        menu.setBounds(0, 0, 270, 768);
+        menu.setBackground(MENU);
+        menu.setLayout(null);
+        add(menu);
+
+        // logo
+        ImageIcon iconoOriginal = new ImageIcon(
+                getClass().getResource("/imagen/logo2 (2)-Photoroom.png")
+        );
+
+        Image imagenEscalada = iconoOriginal.getImage().getScaledInstance(
+                220,
+                120,
+                Image.SCALE_SMOOTH
+        );
+
+        ImageIcon logoEscalado = new ImageIcon(imagenEscalada);
+
+        JLabel logo = new JLabel(logoEscalado);
+
+        logo.setBounds(20, 10, 220, 120);
+
+        menu.add(logo);
+
+        // opciones del menu
 
         String[] opciones = {
                 "Inicio",
@@ -39,137 +62,299 @@ public class DashboardAdmin extends javax.swing.JFrame {
                 "Documentos"
         };
 
-        int y = 180;
+        int y = 140;
 
-        for (String opcion : opciones) {
-            JButton btn = new JButton(opcion);
-            btn.setBounds(20, y, 240, 40);
-            btn.setBackground(COLOR_MENU);
+        for (String texto : opciones) {
+
+            JButton btn = new JButton(texto);
+
+            btn.setBounds(15, y, 235, 38);
+            btn.setBackground(MENU);
             btn.setForeground(Color.WHITE);
+
             btn.setBorderPainted(false);
             btn.setFocusPainted(false);
+
             btn.setHorizontalAlignment(SwingConstants.LEFT);
-            menuLateral.add(btn);
-            y += 50;
+
+            btn.setFont(new Font(
+                    "Arial Rounded MT Bold",
+                    Font.PLAIN,
+                    16));
+
+            menu.add(btn);
+
+            y += 40;
         }
 
-        JButton btnConfig = new JButton("Configuración");
-        btnConfig.setBounds(20, y + 10, 240, 40);
-        btnConfig.setBackground(COLOR_ACENTO);
-        btnConfig.setForeground(Color.WHITE);
-        btnConfig.setFocusPainted(false);
-        menuLateral.add(btnConfig);
+        // boton configuracion
 
-        JButton btnCerrar = new JButton("Cerrar sesión");
-        btnCerrar.setBounds(20, y + 70, 240, 40);
-        btnCerrar.setBackground(COLOR_MENU);
-        btnCerrar.setForeground(Color.WHITE);
-        menuLateral.add(btnCerrar);
+        JButton config = new JButton("⚙ Configuracion");
 
-        add(menuLateral, BorderLayout.WEST);
+        config.setBounds(15, y + 5, 230, 34);
+        config.setBackground(CONFIG);
+        config.setForeground(Color.WHITE);
 
-        //-----------------------------
-        // CONTENIDO PRINCIPAL
-        //-----------------------------
+        config.setBorder(new LineBorder(
+                new Color(240, 210, 240)));
+
+        config.setFocusPainted(false);
+
+        config.setHorizontalAlignment(
+                SwingConstants.LEFT);
+
+        config.setFont(new Font(
+                "Arial Rounded MT Bold",
+                Font.PLAIN,
+                16));
+
+        menu.add(config);
+
+        // texto del dashboard
+
+        JLabel admin = new JLabel("Dashboard Administrado");
+
+        admin.setBounds(50, y + 45, 180, 20);
+
+        admin.setForeground(Color.WHITE);
+
+        admin.setFont(new Font(
+                "Arial Rounded MT Bold",
+                Font.PLAIN,
+                12));
+
+        menu.add(admin);
+
+        // boton cerrar sesion
+
+        JButton cerrar = new JButton("Cerrar sesion");
+
+        cerrar.setBounds(20, y + 80, 220, 40);
+
+        cerrar.setBackground(MENU);
+        cerrar.setForeground(Color.WHITE);
+
+        cerrar.setBorderPainted(false);
+        cerrar.setFocusPainted(false);
+
+        cerrar.setHorizontalAlignment(
+                SwingConstants.LEFT);
+
+        cerrar.setFont(new Font(
+                "Arial Rounded MT Bold",
+                Font.PLAIN,
+                16));
+
+        menu.add(cerrar);
+
+        // empresa inferior
+
+        JLabel empresa = new JLabel("TechCorp S.A.");
+
+        empresa.setBounds(20, 650, 200, 35);
+
+        empresa.setForeground(Color.WHITE);
+
+        empresa.setFont(new Font(
+                "Arial Rounded MT Bold",
+                Font.PLAIN,
+                16));
+
+        menu.add(empresa);
+
+        // barra superior
+
+        JPanel top = new JPanel();
+
+        top.setBounds(270, 0, 1096, 45);
+
+        top.setBackground(HEADER);
+
+        top.setLayout(null);
+
+        add(top);
+
+        // titulo
+
+        JLabel titulo = new JLabel(
+                "Dashboard administrativo");
+
+        titulo.setBounds(10, 4, 300, 20);
+
+        titulo.setFont(new Font(
+                "Arial Rounded MT Bold",
+                Font.PLAIN,
+                18));
+
+        top.add(titulo);
+
+        // fecha
+
+        JLabel fecha = new JLabel(
+                "Domingo, 7 de junio de 2026");
+
+        fecha.setBounds(10, 22, 250, 15);
+
+        fecha.setFont(new Font(
+                "Segoe UI",
+                Font.PLAIN,
+                12));
+
+        top.add(fecha);
+
+        // usuario
+
+        JLabel usuario = new JLabel(
+                "Administrador");
+
+        usuario.setBounds(880, 10, 180, 20);
+
+        usuario.setFont(new Font(
+                "Arial Rounded MT Bold",
+                Font.PLAIN,
+                16));
+
+        top.add(usuario);
+
+        // panel principal
+
         JPanel contenido = new JPanel();
+
+        contenido.setBounds(270, 45, 1096, 723);
+
         contenido.setBackground(Color.WHITE);
+
         contenido.setLayout(null);
 
-        JLabel titulo = new JLabel("Dashboard Administrativo");
-        titulo.setFont(new Font("Segoe UI", Font.BOLD, 28));
-        titulo.setBounds(40, 20, 500, 40);
-        contenido.add(titulo);
+        add(contenido);
 
-        //-----------------------------
-        // TARJETAS
-        //-----------------------------
-        JPanel cardUsuarios = crearTarjeta("Usuarios", "127", COLOR_SECUNDARIO);
-        cardUsuarios.setBounds(50, 100, 300, 150);
+        // tarjetas superiores
 
-        JPanel cardVacantes = crearTarjeta("Vacantes Activas", "36", COLOR_FONDO);
-        cardVacantes.setBounds(400, 100, 300, 150);
+        contenido.add(crearTarjeta(
+                "Resumen de Usuario",
+                "127",
+                "Usuarios",
+                CARD1,
+                100,
+                70));
 
-        JPanel cardComunicaciones = crearTarjeta("Comunicaciones", "25", COLOR_FONDO);
-        cardComunicaciones.setBounds(750, 100, 300, 150);
+        contenido.add(crearTarjeta(
+                "Ofertas De Empleo",
+                "36",
+                "Activas",
+                CARD2,
+                420,
+                70));
 
-        contenido.add(cardUsuarios);
-        contenido.add(cardVacantes);
-        contenido.add(cardComunicaciones);
+        contenido.add(crearTarjeta(
+                "Comunicaciones",
+                "25",
+                "Enviadas",
+                CARD3,
+                740,
+                70));
 
-        //-----------------------------
-        // GRÁFICAS (PLACEHOLDER)
-        //-----------------------------
-        JPanel graficaUsuarios = new JPanel();
-        graficaUsuarios.setBounds(50, 320, 500, 300);
-        graficaUsuarios.setBorder(BorderFactory.createTitledBorder("Usuarios"));
-        graficaUsuarios.setBackground(Color.WHITE);
+        // grafica usuarios
 
-        JPanel graficaVacantes = new JPanel();
-        graficaVacantes.setBounds(620, 320, 500, 300);
-        graficaVacantes.setBorder(BorderFactory.createTitledBorder("Ofertas de Empleo"));
-        graficaVacantes.setBackground(Color.WHITE);
+        JPanel grafica1 = new JPanel();
 
-        contenido.add(graficaUsuarios);
-        contenido.add(graficaVacantes);
+        grafica1.setBounds(100, 220, 290, 200);
 
-        add(contenido, BorderLayout.CENTER);
+        grafica1.setBorder(
+                new LineBorder(Color.GRAY));
+
+        grafica1.setBackground(Color.WHITE);
+
+        grafica1.add(new JLabel("Usuarios"));
+
+        contenido.add(grafica1);
+
+        // grafica empleos
+
+        JPanel grafica2 = new JPanel();
+
+        grafica2.setBounds(470, 220, 290, 200);
+
+        grafica2.setBorder(
+                new LineBorder(Color.GRAY));
+
+        grafica2.setBackground(Color.WHITE);
+
+        grafica2.add(new JLabel(
+                "Ofertas de Empleo"));
+
+        contenido.add(grafica2);
     }
 
-    private JPanel crearTarjeta(String titulo, String valor, Color color) {
+    // metodo para crear tarjetas
+
+    private JPanel crearTarjeta(
+            String titulo,
+            String valor,
+            String subtitulo,
+            Color color,
+            int x,
+            int y) {
+
         JPanel panel = new JPanel();
-        panel.setLayout(new BorderLayout());
+
+        panel.setBounds(x, y, 240, 130);
+
         panel.setBackground(color);
-        panel.setBorder(new EmptyBorder(15, 15, 15, 15));
 
-        JLabel lblTitulo = new JLabel(titulo);
-        lblTitulo.setFont(new Font("Segoe UI", Font.BOLD, 18));
+        panel.setBorder(
+                new LineBorder(Color.GRAY));
 
-        JLabel lblValor = new JLabel(valor);
-        lblValor.setFont(new Font("Segoe UI", Font.BOLD, 50));
+        panel.setLayout(null);
 
-        panel.add(lblTitulo, BorderLayout.NORTH);
-        panel.add(lblValor, BorderLayout.CENTER);
+        // titulo
+
+        JLabel t = new JLabel(titulo);
+
+        t.setBounds(10, 10, 200, 20);
+
+        t.setFont(new Font(
+                "Arial Rounded MT Bold",
+                Font.PLAIN,
+                16));
+
+        panel.add(t);
+
+        // numero principal
+
+        JLabel v = new JLabel(valor);
+
+        v.setBounds(10, 30, 140, 60);
+
+        v.setFont(new Font(
+                "Arial Rounded MT Bold",
+                Font.PLAIN,
+                52));
+
+        panel.add(v);
+
+        // subtitulo
+
+        JLabel s = new JLabel(subtitulo);
+
+        s.setBounds(12, 100, 100, 20);
+
+        s.setFont(new Font(
+                "Segoe UI",
+                Font.PLAIN,
+                14));
+
+        panel.add(s);
 
         return panel;
     }
-    
-    @SuppressWarnings("unchecked")
-    // <editor-fold defaultstate="collapsed" desc="Generated Code">                          
-    private void initComponents() {
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+    public static void main(String[] args) {
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
-        );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
-        );
-
-        pack();
-    }// </editor-fold>                        
-
- 
-     public static void main(String args[]) {
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (Exception ex) {
-            java.util.logging.Logger.getLogger(DashboardAdmin.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        }
-          
         SwingUtilities.invokeLater(() -> {
-            DashboardAdmin ventana = new DashboardAdmin();
-            ventana.setVisible(true);
+
+            new DashboardAdmin().setVisible(true);
+
         });
     }
 }
-    
